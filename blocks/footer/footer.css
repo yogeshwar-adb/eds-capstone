@@ -1,20 +1,118 @@
 footer {
-  background-color: var(--light-color);
+  background-color: #1b1b1f;
+  border-top: 4px solid var(--link-color);
+  color: #c9cad1;
   font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+  margin-top: 64px;
 }
 
-footer .footer > div {
+footer .footer {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 48px 24px 0;
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer h1,
+footer .footer h2,
+footer .footer h3,
+footer .footer h4,
+footer .footer h5,
+footer .footer h6 {
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  position: relative;
+  text-transform: uppercase;
+}
+
+footer .footer h1::after,
+footer .footer h2::after,
+footer .footer h3::after,
+footer .footer h4::after,
+footer .footer h5::after,
+footer .footer h6::after {
+  background-color: var(--link-color);
+  border-radius: 2px;
+  bottom: 0;
+  content: '';
+  height: 3px;
+  left: 0;
+  position: absolute;
+  width: 32px;
+}
+
+footer .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+footer .footer li {
+  margin: 0 0 10px;
+}
+
+footer .footer a:any-link {
+  color: inherit;
+  display: inline-block;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer .footer a:hover {
+  color: #fff;
+  transform: translateX(4px);
+}
+
+footer .footer a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
+footer .footer .footer-columns {
+  display: grid;
+  gap: 32px 24px;
+  grid-template-columns: 1fr 1fr;
+}
+
+footer .footer .footer-column {
+  min-width: 0;
+}
+
+footer .footer .footer-legal {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: #8c8d96;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding: 20px 0 24px;
+}
+
+footer .footer .footer-legal a:hover {
+  transform: none;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer {
+    padding: 64px 32px 0;
+  }
+
+  footer .footer .footer-columns {
+    gap: 40px 32px;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  footer .footer .footer-legal {
+    padding-bottom: 28px;
   }
 }

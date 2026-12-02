@@ -1,0 +1,226 @@
+body:has(.product-details) {
+  background-color: #121110;
+}
+
+body:has(.product-details) main {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgb(212 175 55 / 18%), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgb(212 175 55 / 12%), transparent 40%),
+    linear-gradient(180deg, #1c1a16 0%, #121110 100%);
+  color: #f5efe0;
+}
+
+.product-details {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+}
+
+.product-details .product-details-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 8px 18px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  color: #f4d97a;
+  font-family: 'Marcellus', serif;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.product-details .product-details-back:hover {
+  background: #352c1b;
+  color: #fff;
+}
+
+.product-details .product-details-back:focus-visible {
+  outline: 3px solid #2680eb;
+  outline-offset: 3px;
+}
+
+.product-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.product-details-media picture,
+.product-details-media img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  background: #2b221a;
+  object-fit: contain;
+}
+
+.product-details-info h1 {
+  margin: 0 0 16px;
+  font-family: 'Marcellus', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.product-details-category {
+  margin: 0;
+  color: #d4af37;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.product-details-description {
+  margin: 18px 0 0;
+  color: #b9b09a;
+  line-height: 1.7;
+}
+
+.product-details-price {
+  margin: 18px 0 0;
+  color: #f4d97a;
+  font-family: 'Marcellus', serif;
+  font-size: 1.8rem;
+}
+
+.product-details-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.product-details-quantity-label {
+  margin-right: 8px;
+  color: #d4af37;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.product-details-quantity button,
+.product-details-quantity input {
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #d4af37;
+  background: transparent;
+  color: #f4d97a;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.product-details-quantity button {
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.product-details-quantity button:hover {
+  background: #352c1b;
+  color: #fff;
+}
+
+.product-details-quantity input {
+  width: 64px;
+  border-radius: 999px;
+}
+
+.product-details-quantity button:focus-visible,
+.product-details-quantity input:focus-visible,
+.product-details-actions button:focus-visible {
+  outline: 3px solid #2680eb;
+  outline-offset: 3px;
+}
+
+.product-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.product-details-actions button,
+.product-details-actions .product-details-view-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: transparent;
+  color: #f4d97a;
+  font-family: 'Marcellus', serif;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.product-details-actions button:hover,
+.product-details-actions .product-details-view-cart:hover {
+  background: #d4af37;
+  color: #181818;
+}
+
+.product-details-add svg,
+.product-details .wishlist-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.product-details .wishlist-toggle[aria-pressed='true'] svg {
+  fill: currentcolor;
+}
+
+.product-details-status {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  color: #d4af37;
+  font-size: 0.9rem;
+}
+
+.product-details-specs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 20px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #65542a;
+  font-size: 0.92rem;
+}
+
+.product-details-specs dt {
+  color: #d4af37;
+  letter-spacing: 0.06em;
+}
+
+.product-details-specs dd {
+  margin: 0;
+  color: #b9b09a;
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 800px) {
+  .product-details-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .product-details-media picture,
+  .product-details-media img {
+    max-width: 320px;
+  }
+}

@@ -1,0 +1,113 @@
+.checkout {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 24px;
+  border: 1px solid #65542a;
+  border-radius: 20px;
+  background: #1c1a16;
+  color: #f5efe0;
+  overflow-wrap: anywhere;
+}
+
+.checkout .checkout-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout .checkout-items li {
+  padding: 16px 0;
+  border-bottom: 1px solid #65542a;
+}
+
+.checkout .checkout-items h3 {
+  margin-top: 0;
+}
+
+.checkout .checkout-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 24px;
+}
+
+.checkout .checkout-totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.checkout .checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.checkout .checkout-actions a {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  color: #f4d97a;
+  text-decoration: none;
+}
+
+.checkout .checkout-actions a:hover {
+  background: #352c1b;
+  color: #fff;
+}
+
+.checkout .checkout-actions a:focus-visible,
+.checkout .checkout-place-order:focus-visible {
+  outline: 3px solid #2680eb;
+  outline-offset: 4px;
+}
+
+.checkout .checkout-place-order {
+  margin-left: auto;
+  padding: 12px 32px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #181818;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.checkout .checkout-place-order:hover {
+  background: #f4d97a;
+  border-color: #f4d97a;
+}
+
+.checkout .checkout-place-order[hidden] {
+  display: none;
+}
+
+.checkout .checkout-shipping {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid #65542a;
+  border-radius: 12px;
+}
+
+.checkout .checkout-shipping h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.checkout .checkout-shipping a {
+  color: #f4d97a;
+}
+
+@media (width < 600px) {
+  .checkout {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .checkout .checkout-place-order {
+    width: 100%;
+    margin-left: 0;
+  }
+}

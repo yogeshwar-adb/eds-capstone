@@ -10,6 +10,8 @@
  * governing permissions and limitations under the License.
  */
 
+@import url('/styles/cart.css');
+
 :root {
   /* colors */
   --background-color: white;
@@ -301,9 +303,9 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 main > .section:first-of-type {

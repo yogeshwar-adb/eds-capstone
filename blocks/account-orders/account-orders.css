@@ -1,0 +1,15 @@
+.account-orders {
+  overflow-x: auto;
+}
+
+.account-orders table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-orders th,
+.account-orders td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
