@@ -1,4 +1,11 @@
+import { decoratePageSearch, matchesSearch } from '../../scripts/search.js';
+
 const PAGE_SIZE = 8;
+
+// Case, spacing and singular/plural insensitive ("Floor Lamps" matches "Floor Lamp")
+function normalizeCategory(value = '') {
+  return String(value).trim().toLowerCase().replace(/s$/, '');
+}
 
 function createButton(label, className) {
   const button = document.createElement('button');
@@ -64,10 +71,17 @@ function createProductItem(product) {
 
   item.append(content);
 
-  const shopButton = createButton(
-    product.buttonText || 'Shop Now',
-    'product-list-checkout',
-  );
+  const shopButton = document.createElement('a');
+  shopButton.className = 'product-list-checkout';
+  shopButton.textContent = product.buttonText || 'Shop Now';
+  const productHref = (typeof product.link === 'string' && product.link.trim())
+    || product.path;
+  if (typeof productHref === 'string' && productHref.trim()) {
+    shopButton.href = productHref.trim();
+  } else {
+    shopButton.setAttribute('aria-disabled', 'true');
+    console.warn('Missing product link:', product.title);
+  }
 
   item.append(shopButton);
 
@@ -76,21 +90,39 @@ function createProductItem(product) {
 
 export default async function decorate(block) {
   const sourceLink = block.querySelector('a');
-
-  const jsonPath = sourceLink
-    ? sourceLink.href
-    : '/sheets/all-lights.json';
+  const sourceUrl = new URL(sourceLink ? sourceLink.href : '/query-index.json', window.location.href);
+  const jsonPath = `${sourceUrl.origin}${sourceUrl.pathname}`;
+  const pathCategory = window.location.pathname.match(/^\/category\/([^/]+)/)?.[1] || '';
+  const category = new URLSearchParams(window.location.search).get('category')?.trim()
+    || sourceUrl.searchParams.get('category')?.trim()
+    || decodeURIComponent(pathCategory).replace(/-/g, ' ');
 
   console.log('Fetching JSON from:', jsonPath);
 
   block.textContent = '';
+
+  const query = new URLSearchParams(window.location.search).get('q')?.trim() || '';
+  const productResults = document.createElement('div');
+  block.append(productResults);
+  if (query) {
+    const heading = document.createElement('h2');
+    heading.textContent = `Products matching "${query}"`;
+    const clear = document.createElement('a');
+    clear.href = '/all-lights';
+    clear.textContent = 'Clear search';
+    block.prepend(heading, clear);
+    const pageResults = document.createElement('section');
+    pageResults.className = 'product-list-page-results';
+    block.append(pageResults);
+    decoratePageSearch(pageResults, query);
+  }
 
   const status = document.createElement('p');
   status.className = 'product-list-status';
   status.textContent = 'Loading products...';
   status.setAttribute('role', 'status');
 
-  block.append(status);
+  productResults.append(status);
 
   try {
     const response = await fetch(jsonPath);
@@ -105,16 +137,19 @@ export default async function decorate(block) {
 
     console.log('JSON Response:', json);
 
-    const products = Array.isArray(json.data)
-      ? json.data
-      : [];
+    if (!Array.isArray(json.data)) {
+      throw new Error('The product spreadsheet has an invalid data format.');
+    }
+    const products = json.data
+      .filter((product) => !category
+        || normalizeCategory(product.category) === normalizeCategory(category))
+      .filter((product) => !query || matchesSearch(product, query));
 
-    block.textContent = '';
+    productResults.textContent = '';
 
     if (!products.length) {
-      status.textContent =
-        'No products available.';
-      block.append(status);
+      status.textContent = query ? `No products found for "${query}".` : 'No products available.';
+      productResults.append(status);
       return;
     }
 
@@ -204,7 +239,7 @@ export default async function decorate(block) {
       },
     );
 
-    block.append(list, pagination);
+    productResults.append(list, pagination);
 
     renderPage();
   } catch (error) {
@@ -219,5 +254,6 @@ export default async function decorate(block) {
     status.classList.add(
       'product-list-error',
     );
+    productResults.replaceChildren(status);
   }
 }

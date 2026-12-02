@@ -1,4 +1,7 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { decorateCartNavigation } from '../../scripts/cart.js';
+import { decorateSearchNavigation } from '../../scripts/search.js';
+import { decorateWishlistNavigation } from '../../scripts/wishlist.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 // media query match that indicates mobile/tablet width
@@ -157,6 +160,28 @@ export default async function decorate(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+
+  let navTools = nav.querySelector('.nav-tools');
+  if (!navTools) {
+    navTools = document.createElement('div');
+    navTools.className = 'nav-tools';
+    nav.append(navTools);
+  }
+  const cartLink = decorateCartNavigation(navTools);
+  decorateSearchNavigation(navTools);
+  const accountLink = document.createElement('a');
+  accountLink.className = 'nav-account-button';
+  accountLink.href = '/account';
+  accountLink.setAttribute('aria-label', 'My account');
+  accountLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+  if (window.location.pathname.startsWith('/account')) accountLink.setAttribute('aria-current', 'page');
+  cartLink.before(accountLink);
+  decorateWishlistNavigation(navTools, cartLink);
+  cartLink.addEventListener('click', () => {
+    if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') {
+      toggleMenu(nav, navSections, false);
+    }
+  }, { capture: true });
 
   const onScroll = () => navWrapper.classList.toggle('scrolled', window.scrollY > 80);
   onScroll();

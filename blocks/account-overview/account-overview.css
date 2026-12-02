@@ -1,0 +1,35 @@
+.account-overview .account-overview-form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.account-overview .account-overview-field {
+  display: grid;
+  gap: 4px;
+}
+
+.account-overview label {
+  font-weight: 700;
+}
+
+.account-overview input {
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+.account-overview input:focus {
+  outline: 2px solid currentcolor;
+  outline-offset: 1px;
+}
+
+.account-overview .button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.account-overview .account-overview-status:empty {
+  display: none;
+}

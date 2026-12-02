@@ -97,6 +97,18 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    const pageBlocks = {
+      '/account': 'account-overview',
+      '/account/orders': 'account-orders',
+      '/wishlist': 'wishlist',
+      '/checkout/complete': 'order-confirmation',
+    };
+    const blockName = main === document.querySelector('main')
+      && pageBlocks[window.location.pathname.replace(/\/$/, '')];
+    if (blockName && !main.querySelector(`.${blockName}`)) {
+      const section = main.querySelector(':scope > div') || main.appendChild(document.createElement('div'));
+      section.append(buildBlock(blockName, ''));
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

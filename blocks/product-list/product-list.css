@@ -110,7 +110,8 @@ body:has(.product-list) main {
   letter-spacing: 0.04em;
 }
 
-.product-list-checkout {
+.product-list .product-list-checkout {
+  display: inline-block;
   position: relative;
   margin: 18px 0 0;
   padding: 8px 18px;
@@ -122,16 +123,18 @@ body:has(.product-list) main {
   font-size: 0.9rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.product-list-checkout:hover {
+.product-list .product-list-checkout:hover {
   border-color: #f4d97a;
   color: #fff;
+  text-decoration: none;
 }
 
  
-.product-list-checkout:focus-visible {
+.product-list .product-list-checkout:focus-visible {
   outline: 3px solid #2680eb;
   outline-offset: 3px;
 }
@@ -189,6 +192,31 @@ body:has(.product-list) main {
  
 .product-list-error {
   color: #b00020;
+}
+
+.product-list .product-list-page-results {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #65542a;
+}
+
+.product-list .product-list-page-results li {
+  margin-bottom: 20px;
+}
+
+.product-list .product-list-page-results p {
+  color: #b9b09a;
+}
+
+.product-list .product-list-page-results .product-list-search-error {
+  color: #ffb4ab;
+}
+
+.product-list > a,
+.product-list .product-list-page-results a {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #f4d97a;
 }
  
 @media (max-width: 900px) {
